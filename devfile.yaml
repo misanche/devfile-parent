@@ -1,12 +1,12 @@
 schemaVersion: 2.3.0
 metadata:
-  name: nodejs-base-stack
+  name: udi-stack
   version: 2.0.0
   description: "Node.js Parent Devfile"
 components:
-  - name: nodejs-runtime
+  - name: tools
     container:
-      image: registry.access.redhat.com/ubi9/nodejs-20:latest
+      image: registry.redhat.io/devspaces/udi-rhel9:3.28.0
       memoryLimit: 1024Mi
       mountSources: true
       endpoints:
