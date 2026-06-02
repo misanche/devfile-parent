@@ -1,0 +1,24 @@
+schemaVersion: 2.3.0
+metadata:
+  name: nodejs-base-stack
+  version: 2.0.0
+  description: "Node.js Parent Devfile"
+components:
+  - name: nodejs-runtime
+    container:
+      image: registry.access.redhat.com/ubi9/nodejs-20:latest
+      memoryLimit: 1024Mi
+      mountSources: true
+      endpoints:
+        - name: http-node
+          targetPort: 3000
+          exposure: public
+commands:
+  - id: install-deps
+    exec:
+      component: nodejs-runtime
+      commandLine: npm install
+  - id: run-app
+    exec:
+      component: nodejs-runtime
+      commandLine: npm start
